@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "NutriScore — Cart Health Analyzer",
+  "version": "1.0.0",
+  "description": "Analyze your grocery cart's nutritional value before checkout. Get a personalized health score, warnings, and smart swap recommendations.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.amazon.com/*",
+    "https://www.walmart.com/*",
+    "https://www.instacart.com/*",
+    "https://www.kroger.com/*",
+    "https://www.target.com/*",
+    "https://www.costco.com/*",
+    "https://www.wholefoodsmarket.com/*",
+    "https://www.freshdirect.com/*",
+    "https://www.peapod.com/*",
+    "https://www.safeway.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/*",
+        "https://www.walmart.com/*",
+        "https://www.instacart.com/*",
+        "https://www.kroger.com/*",
+        "https://www.target.com/*",
+        "https://www.costco.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

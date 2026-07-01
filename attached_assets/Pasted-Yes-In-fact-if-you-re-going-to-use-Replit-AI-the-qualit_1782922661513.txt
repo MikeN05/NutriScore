@@ -1,0 +1,670 @@
+Yes. In fact, if you're going to use Replit AI, the quality of the prompt is what determines whether you get a decent prototype or a tangled mess.
+
+Here's a comprehensive prompt you can give Replit AI. It's written like a software requirements document so the AI has a clear vision of the project.
+
+---
+
+# PROMPT FOR REPLIT AI
+
+## Project Title
+
+**NutriScore – AI-Powered Personalized Nutrition Chrome Extension**
+
+---
+
+## Project Overview
+
+Build a production-quality Chrome Extension called **NutriScore**.
+
+NutriScore is **NOT** a calorie counter and **NOT** a general shopping assistant.
+
+Its purpose is to help users make healthier grocery purchasing decisions by analyzing **only the products inside their shopping cart before checkout** on online supermarkets such as Carrefour, Naivas, and Quickmart.
+
+The extension should remain inactive while the user browses products.
+
+It should activate only when the user opens the shopping cart.
+
+The system should analyze the entire cart based on the user's personal health profile and provide personalized nutrition insights, warnings, healthier alternatives, and an overall cart health score before checkout.
+
+The extension should feel like a personal nutritionist reviewing the user's shopping basket.
+
+---
+
+# Tech Stack
+
+Use:
+
+* JavaScript (NOT TypeScript)
+* HTML5
+* CSS3
+* Chrome Extension Manifest Version 3
+* Node.js
+* Express.js
+* MongoDB
+* REST API architecture
+
+Code should be modular, scalable, documented, and follow clean coding principles.
+
+---
+
+# Folder Structure
+
+Generate a professional folder structure.
+
+```text
+NutriScore/
+
+extension/
+manifest.json
+popup.html
+popup.js
+popup.css
+background.js
+content.js
+cartDetector.js
+cartAnalyzer.js
+healthEngine.js
+recommendationEngine.js
+storage.js
+icons/
+
+backend/
+server.js
+
+controllers/
+routes/
+models/
+database/
+middleware/
+services/
+
+frontend/
+
+README.md
+```
+
+---
+
+# Core Workflow
+
+The extension should work exactly like this.
+
+User installs extension
+
+↓
+
+User opens extension
+
+↓
+
+User creates Health Profile
+
+↓
+
+Profile saved locally
+
+↓
+
+User shops normally
+
+↓
+
+User opens shopping cart
+
+↓
+
+Extension detects supported supermarket
+
+↓
+
+Extract product information
+
+↓
+
+Analyze cart
+
+↓
+
+Generate report
+
+↓
+
+Suggest healthier alternatives
+
+↓
+
+User proceeds to checkout
+
+---
+
+# Health Profile
+
+Create a beautiful setup page.
+
+Collect:
+
+First Name
+
+Age
+
+Gender
+
+Height
+
+Weight
+
+Health Conditions
+
+Allergies
+
+Dietary Preferences
+
+Health Goals
+
+Activity Level
+
+Medical Restrictions
+
+Store this locally using Chrome Storage.
+
+---
+
+# Supported Conditions
+
+Support at least:
+
+Diabetes
+
+Hypertension
+
+Heart Disease
+
+High Cholesterol
+
+Obesity
+
+Kidney Disease
+
+Pregnancy
+
+Weak Immunity
+
+General Healthy Lifestyle
+
+---
+
+# Shopping Cart Detection
+
+Do NOT scan the whole website.
+
+Only activate when:
+
+Cart page is opened
+
+OR
+
+Cart sidebar appears
+
+Support dynamic pages.
+
+Observe DOM changes.
+
+Read:
+
+Product Name
+
+Quantity
+
+Price
+
+Product URL
+
+Image
+
+Nutrition Data (if available)
+
+Ingredients
+
+---
+
+# Nutrition Engine
+
+Create a nutrition engine.
+
+Analyze:
+
+Calories
+
+Protein
+
+Carbohydrates
+
+Sugar
+
+Fiber
+
+Total Fat
+
+Saturated Fat
+
+Trans Fat
+
+Sodium
+
+Potassium
+
+Iron
+
+Calcium
+
+Vitamin C
+
+Vitamin D
+
+Vitamin B12
+
+Magnesium
+
+Zinc
+
+Ingredients
+
+Artificial Additives
+
+Food Processing Level
+
+---
+
+# Health Analysis
+
+Generate:
+
+Overall Cart Health Score
+
+Nutrition Summary
+
+Health Warnings
+
+Positive Findings
+
+Deficiencies
+
+Risk Indicators
+
+Disease-specific advice
+
+Example:
+
+If user has diabetes:
+
+Warn about excessive sugar.
+
+Recommend higher fiber foods.
+
+Detect high glycemic foods.
+
+---
+
+# Recommendation Engine
+
+Suggest healthier alternatives.
+
+Example:
+
+White Bread
+
+↓
+
+Whole Wheat Bread
+
+---
+
+Sugary Yogurt
+
+↓
+
+Plain Greek Yogurt
+
+---
+
+Potato Crisps
+
+↓
+
+Unsalted Nuts
+
+---
+
+Soft Drink
+
+↓
+
+Sparkling Water
+
+---
+
+Recommendations must include an explanation.
+
+---
+
+# Cart Health Score
+
+Create an algorithm.
+
+Score:
+
+0–100
+
+Factors:
+
+Sugar
+
+Fiber
+
+Protein
+
+Sodium
+
+Healthy fats
+
+Fruit
+
+Vegetables
+
+Whole grains
+
+Ultra-processed foods
+
+Disease compatibility
+
+Display:
+
+Excellent
+
+Good
+
+Fair
+
+Poor
+
+Critical
+
+---
+
+# Dashboard
+
+Create a modern dashboard.
+
+Display:
+
+Overall Score
+
+Circular Score Indicator
+
+Nutrition Breakdown
+
+Pie Charts
+
+Bar Charts
+
+Good Choices
+
+Warnings
+
+Recommended Changes
+
+Estimated Improvement
+
+Expected New Score
+
+Dark Mode
+
+Light Mode
+
+Professional UI
+
+Responsive Design
+
+---
+
+# Chrome Extension Features
+
+Popup
+
+Settings Page
+
+Profile Page
+
+Analyze Cart Button
+
+Refresh Analysis Button
+
+History Button
+
+Export Report
+
+Notifications
+
+---
+
+# Backend
+
+Create REST APIs.
+
+Endpoints:
+
+Create Profile
+
+Update Profile
+
+Analyze Cart
+
+Save Reports
+
+Retrieve History
+
+Recommendations
+
+Nutrition Database
+
+---
+
+# Database
+
+MongoDB Collections
+
+Users
+
+Health Profiles
+
+Shopping History
+
+Analysis Reports
+
+Nutrition Data
+
+Recommendations
+
+---
+
+# AI Layer
+
+Build the architecture to allow future AI integration.
+
+For now create:
+
+Rule-based engine
+
+Recommendation engine
+
+Explainability engine
+
+Future support for:
+
+OpenAI API
+
+Google Gemini API
+
+Claude API
+
+Local LLM
+
+---
+
+# Future Features
+
+Design the architecture so future versions can support:
+
+Barcode Scanner
+
+Meal Planning
+
+Weekly Grocery Planner
+
+Nutrition Progress Tracking
+
+Family Profiles
+
+Doctor Dashboard
+
+Fitness Tracker Integration
+
+Wearable Devices
+
+Budget-aware Recommendations
+
+Shopping Analytics
+
+Recipe Suggestions
+
+Voice Assistant
+
+---
+
+# Security
+
+Encrypt profile data.
+
+Validate inputs.
+
+Handle errors gracefully.
+
+No exposed secrets.
+
+Use environment variables.
+
+---
+
+# Performance
+
+Only analyze cart items.
+
+Avoid scanning the whole supermarket.
+
+Cache nutrition data.
+
+Use asynchronous processing.
+
+Minimize CPU usage.
+
+---
+
+# UI Theme
+
+Colors:
+
+Primary:
+#2E7D32
+
+Secondary:
+#66BB6A
+
+Accent:
+#FFB300
+
+Background:
+#F7F9F7
+
+Use rounded cards.
+
+Soft shadows.
+
+Modern typography.
+
+Material Design inspiration.
+
+---
+
+# Code Quality
+
+Generate:
+
+Well-commented code
+
+Reusable modules
+
+Proper naming conventions
+
+Error handling
+
+Loading animations
+
+Empty states
+
+Responsive layouts
+
+Accessibility support
+
+---
+
+# README
+
+Create a professional README explaining:
+
+Project Overview
+
+Architecture
+
+Folder Structure
+
+Installation
+
+Development
+
+Chrome Extension Setup
+
+Backend Setup
+
+Database Setup
+
+Future Improvements
+
+Deployment
+
+---
+
+# Important Constraints
+
+DO NOT build a calorie counter.
+
+DO NOT monitor every page on the supermarket.
+
+DO NOT constantly scan products.
+
+The extension should activate ONLY when the shopping cart is opened.
+
+The entire shopping basket should be analyzed as one unit.
+
+Recommendations must be personalized according to the user's health profile.
+
+Everything should be modular and easy to extend.
+
+---
+
+## One important recommendation
+
+I **wouldn't ask Replit to generate the entire application in one go**. This project is large enough that a single prompt often produces incomplete code, inconsistent architecture, or features that don't work together.
+
+A better approach is to use the prompt above as the overall specification, then ask Replit to build **one module at a time** (for example, the extension shell, then the health profile, then the cart detector, then the nutrition engine). You'll end up with a much more reliable and maintainable project.
+
+After you've seen what Replit generates, we can build a cleaner, production-quality version together in VS Code, improving the architecture and fixing any issues along the way.

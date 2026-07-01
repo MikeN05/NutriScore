@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriScore</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2E7D32;
+      --primary-light: #66BB6A;
+      --accent: #FFB300;
+      --bg: #FFFFFF;
+      --surface: #F5F7F5;
+      --border: #E0E8E0;
+      --text: #1A2B1A;
+      --muted: #5A735A;
+      --destructive: #D32F2F;
+      --warning: #F57C00;
+    }
+
+    body {
+      width: 360px;
+      min-height: 480px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--primary);
+      color: white;
+    }
+    .header-logo {
+      width: 22px;
+      height: 22px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+    }
+    .header-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    .header-sub { font-size: 11px; opacity: 0.8; margin-left: auto; }
+
+    .content { padding: 16px; }
+
+    .section { margin-bottom: 16px; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Score display */
+    .score-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-ring {
+      position: relative;
+      width: 100px;
+      height: 56px;
+    }
+    .score-ring svg { display: block; }
+    .score-number {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--score-color, var(--primary));
+    }
+    .score-badge {
+      display: inline-flex;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      background: var(--score-color, var(--primary));
+    }
+    .score-meta { font-size: 12px; color: var(--muted); text-align: center; }
+
+    /* Item list */
+    .item-list { display: flex; flex-direction: column; gap: 6px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .item-name { font-weight: 500; }
+    .item-qty { color: var(--muted); font-size: 12px; }
+    .item-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px;
+    }
+
+    /* Warnings */
+    .warning-list { display: flex; flex-direction: column; gap: 5px; }
+    .warning-item {
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #FFF3E0;
+      border: 1px solid #FFCC80;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #6D3B00;
+      line-height: 1.4;
+    }
+    .warning-icon { flex-shrink: 0; margin-top: 1px; }
+
+    /* Recommendations */
+    .rec-list { display: flex; flex-direction: column; gap: 6px; }
+    .rec-item {
+      padding: 8px 10px;
+      background: #E8F5E9;
+      border: 1px solid #A5D6A7;
+      border-radius: 8px;
+    }
+    .rec-swap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    .rec-from { text-decoration: line-through; color: var(--muted); }
+    .rec-arrow { color: var(--primary); font-weight: bold; }
+    .rec-to { font-weight: 600; color: var(--primary); }
+    .rec-pts {
+      margin-left: auto;
+      background: var(--primary);
+      color: white;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+    .rec-reason { font-size: 11px; color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface); }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Profile setup prompt */
+    .setup-prompt {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .setup-prompt h2 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .setup-prompt p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+
+    /* Status */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .status-loading { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+    .status-error { background: #FFEBEE; border: 1px solid #FFCDD2; color: #B71C1C; }
+    .status-success { background: #E8F5E9; border: 1px solid #A5D6A7; color: #1B5E20; }
+
+    .spin {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--muted);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Profile bar */
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .profile-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .profile-name { font-weight: 600; }
+    .profile-change {
+      margin-left: auto;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 11px;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+    #main { display: block; }
+    #setup { display: none; }
+    #results { display: none; }
+    #loading { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-logo">N</div>
+    <span class="header-title">NutriScore</span>
+    <span class="header-sub">Cart Analyzer</span>
+  </div>
+
+  <!-- Main view -->
+  <div class="content" id="main">
+    <div id="profile-bar" class="profile-bar" style="display:none;">
+      <div class="profile-dot"></div>
+      <span class="profile-name" id="profile-name-text">Loading...</span>
+      <span class="profile-change" id="btn-change-profile">Change</span>
+    </div>
+
+    <div id="no-profile-notice" style="display:none; margin-bottom: 12px;">
+      <div class="status status-error">
+        <span>No health profile set. Create one in the dashboard.</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Detected Cart Items</div>
+      <div id="cart-items" class="item-list">
+        <div class="item-empty">Detecting items on this page...</div>
+      </div>
+    </div>
+
+    <div id="cart-status" class="status" style="display:none;"></div>
+
+    <div class="btn-stack" style="margin-top: 12px;">
+      <button class="btn btn-primary" id="btn-analyze" disabled>Analyze Cart</button>
+      <button class="btn btn-outline" id="btn-open-dashboard">Open Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Setup prompt -->
+  <div class="content" id="setup">
+    <div class="setup-prompt">
+      <h2>Set Up Your Profile</h2>
+      <p>Create a health profile on the NutriScore dashboard to get personalized cart analysis and recommendations.</p>
+      <button class="btn btn-primary" id="btn-go-setup">Open NutriScore Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="content" id="loading">
+    <div class="status status-loading">
+      <div class="spin"></div>
+      <span>Analyzing your cart...</span>
+    </div>
+  </div>
+
+  <!-- Results view -->
+  <div class="content" id="results">
+    <div id="results-profile-bar" class="profile-bar">
+      <div class="profile-dot"></div>
+      <span class="profile-name" id="results-profile-name">Profile</span>
+    </div>
+
+    <div class="score-card" id="score-card">
+      <div class="score-ring">
+        <svg width="100" height="56" viewBox="0 0 100 56">
+          <path d="M 5,51 A 45,45 0 0,1 95,51" fill="none" stroke="#E0E8E0" stroke-width="9" stroke-linecap="round"/>
+          <path id="score-arc" d="M 5,51 A 45,45 0 0,1 95,51" fill="none" stroke="#2E7D32" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="141.37" stroke-dashoffset="141.37"/>
+        </svg>
+        <div class="score-number" id="score-number" style="color: #2E7D32;">--</div>
+      </div>
+      <div class="score-badge" id="score-badge">-</div>
+      <div class="score-meta" id="score-meta"></div>
+    </div>
+
+    <hr />
+
+    <div id="warnings-section" class="section" style="display:none;">
+      <div class="section-title">Warnings</div>
+      <div class="warning-list" id="warnings-list"></div>
+    </div>
+
+    <div id="recs-section" class="section" style="display:none;">
+      <div class="section-title">Smart Swaps</div>
+      <div class="rec-list" id="recs-list"></div>
+    </div>
+
+    <div class="btn-stack">
+      <button class="btn btn-outline" id="btn-view-full">View Full Analysis</button>
+      <button class="btn btn-primary" id="btn-new-analysis">Analyze Another Cart</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NutriScore Dashboard"
+version = "1.0.0"
+id = "artifacts/nutriscore"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23531
+
+[services.development]
+run = "pnpm --filter @workspace/nutriscore run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nutriscore", "run", "build" ]
+publicDir = "artifacts/nutriscore/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23531"
+BASE_PATH = "/"

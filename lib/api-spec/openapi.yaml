@@ -1,15 +1,22 @@
-openapi: 3.1.0
+openapi: "3.1.0"
 info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
-  version: 0.1.0
-  description: API specification
+  version: "1.0.0"
+  description: NutriScore API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: profiles
+    description: Health profile operations
+  - name: analysis
+    description: Cart analysis operations
+  - name: stats
+    description: Statistics and trends
+
 paths:
   /healthz:
     get:
@@ -24,13 +31,451 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /profiles:
+    post:
+      operationId: createProfile
+      tags: [profiles]
+      summary: Create a health profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HealthProfileInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthProfile"
+        "400":
+          description: Bad request
+
+  /profiles/{id}:
+    get:
+      operationId: getProfile
+      tags: [profiles]
+      summary: Get a health profile by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthProfile"
+        "404":
+          description: Not found
+
+    put:
+      operationId: updateProfile
+      tags: [profiles]
+      summary: Update a health profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HealthProfileUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthProfile"
+        "404":
+          description: Not found
+
+  /profiles/{id}/analyses:
+    get:
+      operationId: getProfileAnalyses
+      tags: [profiles]
+      summary: Get analysis history for a profile (last 20)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CartAnalysis"
+
+  /analysis/analyze:
+    post:
+      operationId: analyzeCart
+      tags: [analysis]
+      summary: Analyze a shopping cart against a health profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartAnalysisInput"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CartAnalysis"
+        "400":
+          description: Bad request
+        "404":
+          description: Profile not found
+
+  /analysis/{id}:
+    get:
+      operationId: getAnalysis
+      tags: [analysis]
+      summary: Get a specific cart analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CartAnalysis"
+        "404":
+          description: Not found
+
+  /stats/summary/{profileId}:
+    get:
+      operationId: getStatsSummary
+      tags: [stats]
+      summary: Get score trend and summary stats for a profile
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    HealthProfileInput:
+      type: object
+      required: [firstName, age, gender, height, weight, activityLevel, healthGoals]
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+        gender:
+          type: string
+          enum: [male, female, other]
+        height:
+          type: number
+          description: Height in cm
+        weight:
+          type: number
+          description: Weight in kg
+        healthConditions:
+          type: array
+          items:
+            type: string
+          default: []
+        allergies:
+          type: array
+          items:
+            type: string
+          default: []
+        dietaryPreferences:
+          type: array
+          items:
+            type: string
+          default: []
+        healthGoals:
+          type: array
+          items:
+            type: string
+        activityLevel:
+          type: string
+          enum: [sedentary, light, moderate, active, very_active]
+        medicalRestrictions:
+          type: array
+          items:
+            type: string
+          default: []
+
+    HealthProfileUpdate:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        age:
+          type: integer
+          minimum: 1
+          maximum: 120
+        gender:
+          type: string
+          enum: [male, female, other]
+        height:
+          type: number
+        weight:
+          type: number
+        healthConditions:
+          type: array
+          items:
+            type: string
+        allergies:
+          type: array
+          items:
+            type: string
+        dietaryPreferences:
+          type: array
+          items:
+            type: string
+        healthGoals:
+          type: array
+          items:
+            type: string
+        activityLevel:
+          type: string
+          enum: [sedentary, light, moderate, active, very_active]
+        medicalRestrictions:
+          type: array
+          items:
+            type: string
+
+    HealthProfile:
+      type: object
+      required: [id, firstName, age, gender, height, weight, activityLevel, healthGoals, healthConditions, allergies, dietaryPreferences, medicalRestrictions, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        age:
+          type: integer
+        gender:
+          type: string
+        height:
+          type: number
+        weight:
+          type: number
+        healthConditions:
+          type: array
+          items:
+            type: string
+        allergies:
+          type: array
+          items:
+            type: string
+        dietaryPreferences:
+          type: array
+          items:
+            type: string
+        healthGoals:
+          type: array
+          items:
+            type: string
+        activityLevel:
+          type: string
+        medicalRestrictions:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CartItem:
+      type: object
+      required: [name, quantity]
+      properties:
+        name:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        price:
+          type: ["number", "null"]
+        productUrl:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        ingredients:
+          type: ["string", "null"]
+        processingLevel:
+          type: ["string", "null"]
+        calories:
+          type: ["number", "null"]
+        protein:
+          type: ["number", "null"]
+        carbohydrates:
+          type: ["number", "null"]
+        sugar:
+          type: ["number", "null"]
+        fiber:
+          type: ["number", "null"]
+        totalFat:
+          type: ["number", "null"]
+        saturatedFat:
+          type: ["number", "null"]
+        transFat:
+          type: ["number", "null"]
+        sodium:
+          type: ["number", "null"]
+
+    CartAnalysisInput:
+      type: object
+      required: [profileId, items, supermarket]
+      properties:
+        profileId:
+          type: integer
+        supermarket:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartItem"
+
+    NutritionSummary:
+      type: object
+      required: [totalCalories, totalProtein, totalCarbs, totalSugar, totalFiber, totalFat, totalSodium, itemCount]
+      properties:
+        totalCalories:
+          type: number
+        totalProtein:
+          type: number
+        totalCarbs:
+          type: number
+        totalSugar:
+          type: number
+        totalFiber:
+          type: number
+        totalFat:
+          type: number
+        totalSodium:
+          type: number
+        itemCount:
+          type: integer
+
+    Recommendation:
+      type: object
+      required: [originalItem, suggestedItem, reason, expectedScoreImprovement]
+      properties:
+        originalItem:
+          type: string
+        suggestedItem:
+          type: string
+        reason:
+          type: string
+        expectedScoreImprovement:
+          type: integer
+
+    CartAnalysis:
+      type: object
+      required: [id, profileId, supermarket, score, scoreLabel, nutritionSummary, warnings, positives, deficiencies, recommendations, items, createdAt]
+      properties:
+        id:
+          type: integer
+        profileId:
+          type: integer
+        supermarket:
+          type: string
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        scoreLabel:
+          type: string
+          enum: [Excellent, Good, Fair, Poor, Critical]
+        nutritionSummary:
+          $ref: "#/components/schemas/NutritionSummary"
+        warnings:
+          type: array
+          items:
+            type: string
+        positives:
+          type: array
+          items:
+            type: string
+        deficiencies:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Recommendation"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartItem"
+        createdAt:
+          type: string
+
+    ScoreTrend:
+      type: object
+      required: [date, score, scoreLabel]
+      properties:
+        date:
+          type: string
+        score:
+          type: integer
+        scoreLabel:
+          type: string
+
+    StatsSummary:
+      type: object
+      required: [totalAnalyses, averageScore, bestScore, recentTrend, mostCommonWarning]
+      properties:
+        totalAnalyses:
+          type: integer
+        averageScore:
+          type: number
+        bestScore:
+          type: integer
+        recentTrend:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScoreTrend"
+        mostCommonWarning:
+          type: ["string", "null"]
