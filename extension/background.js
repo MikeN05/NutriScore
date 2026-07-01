@@ -1,22 +1,19 @@
-// NutriScore Service Worker
+// NutriScore Service Worker (Manifest V3)
 
-chrome.runtime.onInstalled.addListener(() => {
-  console.log("NutriScore extension installed");
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") {
+    // Open onboarding on first install
+    chrome.tabs.create({ url: "https://nutriscore.replit.app/profile/setup" });
+  }
 });
 
-// Listen for messages from popup or content scripts
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === "GET_PROFILE_ID") {
-    chrome.storage.local.get(["nutriscore_profile_id"], (result) => {
-      sendResponse({ profileId: result.nutriscore_profile_id ?? null });
-    });
-    return true; // async
-  }
+// Update badge when content script reports cart item count
+chrome.runtime.onMessage.addListener((message) => {
+  if (message?.type !== "CART_ITEMS_DETECTED") return;
 
-  if (message.type === "CART_ITEMS_DETECTED") {
-    // Badge update when items detected
-    const count = message.count ?? 0;
-    chrome.action.setBadgeText({ text: count > 0 ? String(count) : "" });
-    chrome.action.setBadgeBackgroundColor({ color: "#2E7D32" });
-  }
+  const count = Number(message.count) || 0;
+  const badgeText = count > 0 ? (count > 99 ? "99+" : String(count)) : "";
+
+  chrome.action.setBadgeText({ text: badgeText });
+  chrome.action.setBadgeBackgroundColor({ color: "#2E7D32" });
 });

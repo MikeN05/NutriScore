@@ -17,7 +17,6 @@
     "https://www.costco.com/*",
     "https://www.wholefoodsmarket.com/*",
     "https://www.freshdirect.com/*",
-    "https://www.peapod.com/*",
     "https://www.safeway.com/*"
   ],
   "action": {
@@ -26,7 +25,8 @@
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
-    }
+    },
+    "default_title": "NutriScore — Analyze Cart"
   },
   "icons": {
     "16": "icons/icon16.png",
@@ -34,7 +34,8 @@
     "128": "icons/icon128.png"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "content_scripts": [
     {
@@ -44,15 +45,20 @@
         "https://www.instacart.com/*",
         "https://www.kroger.com/*",
         "https://www.target.com/*",
-        "https://www.costco.com/*"
+        "https://www.costco.com/*",
+        "https://www.wholefoodsmarket.com/*",
+        "https://www.safeway.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
   ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://nutriscore.replit.app;"
+  },
   "web_accessible_resources": [
     {
-      "resources": ["icons/*"],
+      "resources": ["icons/*.png"],
       "matches": ["<all_urls>"]
     }
   ]

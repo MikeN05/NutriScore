@@ -1,0 +1,683 @@
+That's actually a very smart idea.
+
+Professional software isn't considered "finished" just because it works. Before deployment, it should go through a comprehensive review covering **security, performance, maintainability, accessibility, browser compatibility, testing, and production readiness**.
+
+Below is a prompt you can give Replit AI *after* it has generated the project. Think of it as asking Replit to act as a **Senior Software Architect, Security Engineer, QA Engineer, and DevOps Engineer** all at once.
+
+---
+
+# PROMPT: FULL PROFESSIONAL CODE REVIEW, HARDENING & PRODUCTION READINESS
+
+You are now acting as a Senior Software Architect, Senior Chrome Extension Engineer, Senior Backend Engineer, Cybersecurity Engineer, QA Engineer, DevOps Engineer, Performance Engineer, and UI/UX Auditor.
+
+The NutriScore project has already been generated.
+
+Your task is **NOT** to create new features.
+
+Instead, perform a complete professional audit of the entire project and refactor it until it is production-ready.
+
+Do not remove existing functionality unless it is unsafe or unnecessary.
+
+---
+
+# OBJECTIVE
+
+Transform this project into software that could confidently be submitted as:
+
+* a university capstone project,
+* an internship portfolio,
+* an MVP for investors,
+* a Chrome Web Store submission,
+* or a production-ready application.
+
+Every part of the project should be reviewed, improved, documented, tested, secured, and optimized.
+
+---
+
+# 1. PROJECT STRUCTURE AUDIT
+
+Review the folder structure.
+
+Ensure:
+
+* Proper separation of concerns
+* Modular architecture
+* No duplicate logic
+* No unnecessary files
+* Consistent naming conventions
+* Clean imports
+* Scalable architecture
+
+Refactor where necessary.
+
+---
+
+# 2. CODE QUALITY
+
+Review every file.
+
+Improve:
+
+* Readability
+* Maintainability
+* Reusability
+* Simplicity
+
+Remove:
+
+* Dead code
+* Unused imports
+* Duplicate functions
+* Magic numbers
+* Hardcoded values
+* Repeated logic
+
+Follow clean code principles.
+
+---
+
+# 3. SECURITY AUDIT
+
+Treat this as a real production security review.
+
+Check for:
+
+XSS
+
+Cross-site scripting
+
+DOM injection
+
+HTML injection
+
+Unsafe innerHTML usage
+
+Unsafe eval()
+
+Unsafe Function()
+
+Prototype pollution
+
+Content Security Policy violations
+
+Manifest vulnerabilities
+
+Unsafe permissions
+
+Weak input validation
+
+SQL Injection
+
+NoSQL Injection
+
+Command Injection
+
+Broken Authentication
+
+Broken Authorization
+
+Insecure Direct Object References
+
+Sensitive Data Exposure
+
+Weak Password Storage
+
+Improper Session Handling
+
+Token Leakage
+
+JWT vulnerabilities
+
+API Key Exposure
+
+Secrets committed into code
+
+Hardcoded credentials
+
+Hardcoded URLs
+
+Weak CORS configuration
+
+Weak Cookie configuration
+
+Improper Permissions
+
+Privilege Escalation
+
+CSRF
+
+Rate Limiting
+
+Brute Force protection
+
+Directory Traversal
+
+Path Traversal
+
+File Upload vulnerabilities
+
+Dependency vulnerabilities
+
+Outdated libraries
+
+Unsafe package versions
+
+Supply Chain vulnerabilities
+
+Browser extension permission abuse
+
+Unsafe Chrome APIs
+
+Storage vulnerabilities
+
+Local storage risks
+
+Chrome Storage security
+
+Privilege misuse
+
+Secure every vulnerable section.
+
+Follow OWASP Top 10.
+
+---
+
+# 4. CHROME EXTENSION REVIEW
+
+Ensure Manifest Version 3 best practices.
+
+Review:
+
+manifest.json
+
+Permissions
+
+Host permissions
+
+Background service worker
+
+Content scripts
+
+Storage
+
+Messaging
+
+Popup
+
+Options page
+
+Content Security Policy
+
+Web Accessible Resources
+
+Use least privilege.
+
+Remove unnecessary permissions.
+
+---
+
+# 5. PERFORMANCE OPTIMIZATION
+
+Optimize:
+
+DOM manipulation
+
+Loops
+
+API requests
+
+Memory usage
+
+Caching
+
+Lazy loading
+
+Asynchronous operations
+
+Debouncing
+
+Throttling
+
+Rendering speed
+
+Startup time
+
+Bundle size
+
+Minimize CPU usage.
+
+Reduce unnecessary work.
+
+---
+
+# 6. DATABASE REVIEW
+
+Review MongoDB usage.
+
+Ensure:
+
+Indexes
+
+Efficient queries
+
+Validation
+
+Schema design
+
+No duplicate data
+
+No unnecessary collections
+
+Proper references
+
+Proper sanitization
+
+Connection pooling
+
+Error recovery
+
+---
+
+# 7. API REVIEW
+
+Review every endpoint.
+
+Ensure:
+
+RESTful design
+
+HTTP status codes
+
+Input validation
+
+Authentication
+
+Authorization
+
+Rate limiting
+
+Error handling
+
+Consistent responses
+
+Logging
+
+Timeout handling
+
+---
+
+# 8. ERROR HANDLING
+
+No application should ever crash because of an unexpected error.
+
+Implement:
+
+Try/catch
+
+Global error handler
+
+Graceful failures
+
+Meaningful error messages
+
+Fallback behavior
+
+Logging
+
+---
+
+# 9. LOGGING
+
+Implement structured logging.
+
+Differentiate:
+
+Info
+
+Warning
+
+Error
+
+Critical
+
+Development
+
+Production
+
+Do not expose sensitive data.
+
+---
+
+# 10. CONFIGURATION
+
+Move every configurable value into environment variables.
+
+Examples:
+
+Database URL
+
+JWT Secret
+
+API Keys
+
+URLs
+
+Ports
+
+Timeouts
+
+Never hardcode secrets.
+
+---
+
+# 11. UI / UX REVIEW
+
+Review every screen.
+
+Improve:
+
+Spacing
+
+Typography
+
+Consistency
+
+Alignment
+
+Animations
+
+Responsiveness
+
+Accessibility
+
+Color contrast
+
+Loading states
+
+Empty states
+
+Error states
+
+Dark Mode
+
+Professional polish.
+
+---
+
+# 12. ACCESSIBILITY
+
+Meet WCAG recommendations.
+
+Ensure:
+
+Keyboard navigation
+
+Screen reader compatibility
+
+Proper labels
+
+ARIA attributes
+
+Focus management
+
+Color contrast
+
+Semantic HTML
+
+---
+
+# 13. RESPONSIVENESS
+
+Test multiple screen sizes.
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+Popup resizing
+
+No broken layouts.
+
+---
+
+# 14. CROSS-BROWSER COMPATIBILITY
+
+Review compatibility with:
+
+Chrome
+
+Edge
+
+Brave
+
+Opera
+
+Chromium browsers
+
+---
+
+# 15. TESTING
+
+Generate tests where appropriate.
+
+Include:
+
+Unit Tests
+
+Integration Tests
+
+API Tests
+
+UI Tests
+
+Edge Cases
+
+Failure Cases
+
+Validation Tests
+
+---
+
+# 16. DOCUMENTATION
+
+Improve README.
+
+Include:
+
+Architecture
+
+Folder Structure
+
+Installation
+
+Environment Variables
+
+API Documentation
+
+Extension Setup
+
+Development Workflow
+
+Deployment Guide
+
+Troubleshooting
+
+Future Improvements
+
+---
+
+# 17. COMMENTS
+
+Add meaningful comments only where helpful.
+
+Avoid unnecessary comments.
+
+Explain complex logic.
+
+---
+
+# 18. DEPENDENCY REVIEW
+
+Review every dependency.
+
+Remove:
+
+Unused packages
+
+Deprecated packages
+
+Duplicate packages
+
+Update insecure packages.
+
+---
+
+# 19. LINTING
+
+Apply consistent formatting.
+
+Use:
+
+ESLint
+
+Prettier
+
+Consistent naming
+
+Consistent spacing
+
+Consistent imports
+
+---
+
+# 20. DEPLOYMENT READINESS
+
+Prepare the project for production.
+
+Ensure:
+
+Production build
+
+Optimized assets
+
+Compression
+
+Environment separation
+
+Secure headers
+
+No development artifacts
+
+No debug logs
+
+No console spam
+
+No unused code
+
+No temporary files
+
+No TODO comments
+
+No FIXME comments
+
+---
+
+# 21. FINAL QUALITY CHECK
+
+Before finishing, perform one last comprehensive review.
+
+Verify:
+
+✓ No obvious bugs
+
+✓ No security vulnerabilities
+
+✓ No duplicated logic
+
+✓ No broken imports
+
+✓ No unused files
+
+✓ No broken routes
+
+✓ No console errors
+
+✓ No runtime errors
+
+✓ No manifest errors
+
+✓ No deployment blockers
+
+✓ Professional project structure
+
+✓ Production-ready code
+
+---
+
+# FINAL REPORT
+
+Do not silently make changes.
+
+At the end, generate a report containing:
+
+## Overall Code Quality Score
+
+Score out of 100.
+
+---
+
+## Security Score
+
+List every issue found.
+
+Explain how it was fixed.
+
+---
+
+## Performance Score
+
+Explain every optimization.
+
+---
+
+## Architecture Score
+
+Explain improvements.
+
+---
+
+## UI/UX Score
+
+Explain improvements.
+
+---
+
+## Remaining Weaknesses
+
+Be brutally honest.
+
+List anything that still needs improvement.
+
+---
+
+## Production Readiness
+
+State whether the project is:
+
+❌ Not Ready
+
+⚠ Needs Minor Improvements
+
+✅ Production Ready
+
+---
+
+**Important:** Do not invent features or change the product vision. Your responsibility is to refine, secure, optimize, and verify the existing implementation while preserving all intended functionality. Treat this as the final engineering review before deployment.
+
+---
+
+This kind of prompt encourages Replit to think like an experienced engineering team rather than just a code generator. Even after that, I'd still recommend reviewing the code manually and testing it thoroughly, because no AI-generated audit can guarantee that every issue has been found or that the application is truly production-ready.
